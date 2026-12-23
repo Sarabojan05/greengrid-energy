@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenGrid Energy | Operations Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:#172b24;font-family:Arial,sans-serif}
+header{background:#123c2b;color:white;padding:25px 7%}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0;color:#c6dfd1}
+main{max-width:1100px;margin:35px auto;padding:0 22px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.heading h2{margin:0}
+.version{font-size:13px;color:#45675a;background:#e0eee6;padding:8px 13px;border-radius:20px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:25px 0}
+.metric,.facility{background:white;border:1px solid #e0e9e3;border-radius:14px;padding:22px}
+.metric span{color:#63766b;font-size:14px}
+.metric strong{display:block;font-size:30px;margin-top:10px;color:#176b43}
+.facilities{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.facility h3{margin:0 0 18px;font-size:17px}
+.value{font-size:28px;font-weight:bold}
+.target{color:#718078;font-size:13px;margin-top:5px}
+.status{display:inline-block;margin-top:18px;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.operational{background:#e0f4e8;color:#167342}
+.warning{background:#fff2d8;color:#946000}
+.offline{background:#fde5e5;color:#a52b2b}
+footer{margin-top:30px;color:#728078;font-size:13px}
+@media(max-width:750px){.metrics,.facilities{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>☀ GreenGrid Energy</h1>
+  <p>Solar Farm Operations & Reliability Portal</p>
+</header>
+<main>
+  <div class="heading">
+    <h2>Operations Overview</h2>
+    <span class="version">Application v1.0.0 · <b>Healthy</b></span>
+  </div>
+  <section class="metrics">
+    <div class="metric"><span>Total Facilities</span><strong>3</strong></div>
+    <div class="metric"><span>Total Power Generation</span><strong>690 kW</strong></div>
+    <div class="metric"><span>Offline Facilities</span><strong>1</strong></div>
+  </section>
+  <h2>Solar Farm Status</h2>
+  <section class="facilities">
+    <article class="facility">
+      <h3>Coimbatore Solar Park</h3>
+      <div class="value">480 kW</div>
+      <div class="target">Target: 500 kW</div>
+      <span class="status operational">● Operational</span>
+    </article>
+    <article class="facility">
+      <h3>Madurai Solar Park</h3>
+      <div class="value">210 kW</div>
+      <div class="target">Target: 350 kW</div>
+      <span class="status warning">● Warning</span>
+    </article>
+    <article class="facility">
+      <h3>Tirunelveli Solar Park</h3>
+      <div class="value">0 kW</div>
+      <div class="target">Target: 400 kW</div>
+      <span class="status offline">● Offline</span>
+    </article>
+  </section>
+  <footer>GreenGrid Energy · Demonstration data for the capstone project</footer>
+</main>
+</body>
+</html>
