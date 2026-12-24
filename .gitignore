@@ -6,3 +6,15 @@ __pycache__/
 .terraform/
 terraform.tfstate
 terraform.tfstate.backup
+
+# Terraform generated and sensitive files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+
+# Docker deployment archive
+greengrid-energy.tar.gz
