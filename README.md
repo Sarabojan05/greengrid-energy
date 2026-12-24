@@ -1,11 +1,9 @@
 # GreenGrid Energy
-
 **Solar Farm Operations and Reliability Portal**
 
 A cloud-hosted application for monitoring solar farm generation, facility status, and operational reliability.
 
 ## Features
-
 - Solar farm generation dashboard
 - Facility operational status
 - Flask health endpoint
@@ -16,6 +14,8 @@ A cloud-hosted application for monitoring solar farm generation, facility status
 - Ansible configuration management
 - Nginx reverse proxy
 - Automated testing with Pytest
+- GitHub Actions CI
+- AWS CloudWatch monitoring
 
 ## Technology Stack
 
@@ -29,6 +29,8 @@ A cloud-hosted application for monitoring solar farm generation, facility status
 | Infrastructure | Terraform |
 | Automation | Ansible |
 | Web Server | Nginx |
+| Monitoring | Amazon CloudWatch |
+| CI/CD | GitHub Actions |
 | Version Control | Git, GitHub |
 
 ## Facility Summary
@@ -51,19 +53,13 @@ A cloud-hosted application for monitoring solar farm generation, facility status
 
 ## Run Locally
 
-Install dependencies:
-
 ```bash
 pip install -r requirements.txt
-```
-
-Start the application:
-
-```bash
 python app/main.py
+
 ```
 
-Open http://localhost:5000/
+Open `http://localhost:5000/`.
 
 ## Automated Tests
 
@@ -75,15 +71,8 @@ Four application tests have passed.
 
 ## Docker
 
-Build the image:
-
 ```bash
 docker build -t greengrid-energy:1.0 .
-```
-
-Run the container:
-
-```bash
 docker run -d --name greengrid-energy -p 5000:5000 greengrid-energy:1.0
 ```
 
@@ -92,7 +81,6 @@ docker run -d --name greengrid-energy -p 5000:5000 greengrid-energy:1.0
 Deployed in AWS Mumbai region (`ap-south-1`).
 
 Infrastructure includes:
-
 - Amazon VPC and public subnet
 - Internet Gateway and route table
 - Security group
@@ -104,14 +92,13 @@ Terraform provisions the infrastructure.
 ## Ansible Automation
 
 Ansible automates:
-
 - Package updates
 - Docker and Nginx installation
 - Service management
 - Application container deployment
 - Nginx reverse proxy configuration
 
-Run the playbook:
+Run:
 
 ```bash
 ansible-playbook -i ansible/inventory.ini ansible/deploy.yml
@@ -119,7 +106,25 @@ ansible-playbook -i ansible/inventory.ini ansible/deploy.yml
 
 ## Nginx Reverse Proxy
 
-Nginx listens on port 80 and forwards requests to the Flask application on port 5000.
+Nginx listens on port 80 and forwards requests to Flask on port 5000.
+
+## GitHub Actions CI
+
+- Runs on pushes and pull requests
+- Sets up Python 3.11
+- Installs dependencies
+- Executes Pytest
+
+The CI workflow has been successfully executed.
+
+## AWS CloudWatch Monitoring
+
+| Alarm | Metric | Threshold | State |
+|---|---|---:|---|
+| GreenGrid-EC2-High-CPU | CPUUtilization | 80% | OK |
+| GreenGrid-EC2-Status-Check-Failed | StatusCheckFailed | 1 | OK |
+
+Both alarms were verified in the OK state.
 
 ## Live Application
 
@@ -129,8 +134,6 @@ Health check: http://13.235.242.71/health
 
 Facility API: http://13.235.242.71/api/facilities
 
-Public access depends on AWS security group rules and the EC2 public IP.
-
 ## Project Structure
 
 ```text
@@ -138,16 +141,20 @@ greengrid-energy/
 ├── app/
 ├── ansible/
 ├── terraform/
-│   └── aws/
+│   ├── aws/
+│   └── azure/
 ├── tests/
 ├── monitoring/
 ├── docs/
 ├── screenshots/
+├── .github/
 ├── Dockerfile
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
+
+Azure Terraform configuration and existing Azure resources are preserved.
 
 ## Project Validation
 
@@ -158,5 +165,7 @@ greengrid-energy/
 - Nginx reverse proxy configured
 - Ansible deployment successful
 - Ansible idempotency verified
-
-## Author
+- Terraform validation successful
+- Terraform plan verified with no pending changes
+- GitHub Actions CI successful
+- Both CloudWatch alarms verified in the OK state
