@@ -1,0 +1,66 @@
+---
+- name: Configure GreenGrid Energy AWS Server
+  hosts: greengrid_servers
+  become: true
+
+  tasks:
+    - name: Update package cache
+      apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Ensure Docker is installed
+      apt:
+        name: docker.io
+        state: present
+
+    - name: Ensure Nginx is installed
+      apt:
+        name: nginx
+        state: present
+
+    - name: Install Docker Python SDK
+      apt:
+        name: python3-docker
+        state: present
+
+    - name: Ensure Docker service is running
+      service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Ensure Nginx service is running
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Deploy GreenGrid Energy Docker container
+      community.docker.docker_container:
+        name: greengrid-energy
+        image: greengrid-energy:1.0
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "5000:5000"
+
+    - name: Configure Nginx reverse proxy
+      template:
+        src: templates/greengrid-energy.conf.j2
+        dest: /etc/nginx/sites-available/greengrid-energy
+        mode: "0644"
+      notify: Restart Nginx
+
+    - name: Enable GreenGrid Nginx site
+      file:
+        src: /etc/nginx/sites-available/greengrid-energy
+        dest: /etc/nginx/sites-enabled/greengrid-energy
+        state: link
+      notify: Restart Nginx
+
+  handlers:
+    - name: Restart Nginx
+      service:
+        name: nginx
+        state: restarted
