@@ -1,0 +1,38 @@
+{
+    "report": "GreenGrid AIOps Log Analysis",
+    "generated_at": "2026-12-24T21:08:07.402600+00:00",
+    "analysis_type": "Rule-based operational analysis",
+    "total_events": 70,
+    "status_counts": {
+        "200": 6,
+        "404": 28,
+        "400": 36
+    },
+    "incidents": [
+        {
+            "http_status": 200,
+            "event_count": 6,
+            "severity": "INFO",
+            "possible_cause": "HTTP response recorded",
+            "recommended_action": "Continue monitoring",
+            "requires_human_review": true
+        },
+        {
+            "http_status": 400,
+            "event_count": 36,
+            "severity": "MEDIUM",
+            "possible_cause": "Malformed or unsupported client request",
+            "recommended_action": "Review request patterns and protocol configuration",
+            "requires_human_review": true
+        },
+        {
+            "http_status": 404,
+            "event_count": 28,
+            "severity": "LOW",
+            "possible_cause": "Requested resource was not found",
+            "recommended_action": "Review requested paths and application routes",
+            "requires_human_review": true
+        }
+    ],
+    "automated_remediation": false
+}
