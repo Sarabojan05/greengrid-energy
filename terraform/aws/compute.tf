@@ -26,6 +26,11 @@ resource "aws_instance" "greengrid" {
   key_name                    = var.ssh_key_name
   associate_public_ip_address = true
 
+  metadata_options {
+    http_endpoint = "enabled"
+    http_tokens   = "required"
+  }
+
   root_block_device {
     volume_size = 8
     volume_type = "gp3"
